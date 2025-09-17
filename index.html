@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection in Transactions using AVL Trees</title>
+    <meta name="description" content="A web-based fraud detection system using AVL tree data structure for transaction management and analysis">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fraud Detection in Transactions using AVL Trees</h1>
+        </header>
+
+        <main>
+            <div class="menu-section">
+                <h2>Transaction Management</h2>
+                <div class="menu-buttons">
+                    <button onclick="showInsertForm()" class="menu-btn">Insert Transaction</button>
+                    <button onclick="displayAllTransactions()" class="menu-btn">Display All Transactions</button>
+                    <button onclick="showFraudDetection()" class="menu-btn">Detect Fraud</button>
+                    <button onclick="clearData()" class="menu-btn clear-btn">Clear All Data</button>
+                </div>
+            </div>
+
+            <div id="visualizationSection" class="output-section">
+                <h3>AVL Tree Visualization</h3>
+                <canvas id="avlCanvas" width="800" height="500"></canvas>
+            </div>
+
+
+            <!-- Insert Transaction Form -->
+            <div id="insertForm" class="form-section" style="display: none;">
+                <h3>Insert New Transaction</h3>
+                <form onsubmit="insertTransaction(event)">
+                    <div class="form-group">
+                        <label for="txnId">Transaction ID:</label>
+                        <input type="text" id="txnId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userId">User ID:</label>
+                        <input type="text" id="userId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount ($):</label>
+                        <input type="number" id="amount" step="0.01" min="0" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Add Transaction</button>
+                    <button type="button" onclick="hideForm()" class="cancel-btn">Cancel</button>
+                </form>
+            </div>
+
+            <!-- Fraud Detection Form -->
+            <div id="fraudForm" class="form-section" style="display: none;">
+                <h3>Fraud Detection</h3>
+                <form onsubmit="detectFraud(event)">
+                    <div class="form-group">
+                        <label for="threshold">Fraud Threshold ($):</label>
+                        <input type="number" id="threshold" step="0.01" min="0" value="1000" required>
+                        <small>Transactions above this amount will be flagged as fraud</small>
+                    </div>
+                    <button type="submit" class="submit-btn fraud-btn">Detect Fraud</button>
+                    <button type="button" onclick="hideForm()" class="cancel-btn">Cancel</button>
+                </form>
+            </div>
+
+            <!-- Output Section -->
+            <div id="output" class="output-section">
+                <h3>Results</h3>
+                <div id="results"></div>
+            </div>
+
+            <!-- Fraud Alerts -->
+            <div id="fraudAlerts" class="fraud-alerts" style="display: none;">
+                <h3>Fraud Alerts</h3>
+                <div id="fraudResults"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
